@@ -1,0 +1,19 @@
+#
+# Sysbuild setup (taken from nrf/samples/bluetooth/peripheral_lbs).
+#
+# On nRF5340 / Thingy:53 the Bluetooth controller runs on the network core,
+# so sysbuild also builds the "ipc_radio" image for it.
+# Thingy:53 also gets MCUboot + Partition Manager so it can be updated over
+# USB (serial recovery) or Bluetooth (nRF Connect Device Manager app).
+#
+
+config PARTITION_MANAGER
+	default n if !BOARD_THINGY53 && !BOARD_IS_NON_SECURE
+
+config NRF_DEFAULT_IPC_RADIO
+	default y
+
+config NETCORE_IPC_RADIO_BT_HCI_IPC
+	default y
+
+source "share/sysbuild/Kconfig"
